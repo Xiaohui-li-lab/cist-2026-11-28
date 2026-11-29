@@ -1,0 +1,110 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% cist_figures.tex
+% Self-contained LaTeX/TikZ/PGFPlots source for all figures in:
+%   Consciousness and Spacetime Transition II (CIST-2026)
+% Compile each figure individually or include in the main manuscript.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{shapes,arrows,positioning,calc,decorations.pathmorphing}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+%-----------------------------------------------------------------------------%
+% Figure 1: Conceptual diagram
+%-----------------------------------------------------------------------------%
+\begin{tikzpicture}[
+  font=\small,
+  field/.style={ellipse, draw, thick, minimum width=3.8cm, minimum height=1.4cm,
+                align=center, fill=blue!8},
+  brain/.style={rounded rectangle, draw, thick, minimum width=3.2cm,
+                minimum height=1.2cm, align=center, fill=green!8},
+  substrate/.style={draw, dashed, rounded corners, fill=yellow!12,
+                    align=center, minimum width=4cm, minimum height=1cm},
+  arrow/.style={->, thick, >=stealth}
+]
+  \node[field] (ucf) at (0,3) {Universal Consciousness Field\\$\Phi_U(x,t)$};
+  \node[brain] (bcf) at (0,0.8) {Effective Brain Field\\$\Psi_B(t)$};
+  \node[substrate] (qsub) at (0,-1.8) {Neural substrate at quantum/photon scale\\
+                                        (e.g., infrared photons)};
+  \draw[arrow, blue!60!black] (ucf) -- (bcf)
+        node[midway, right, xshift=2pt] {$C$: coupling};
+  \draw[arrow, green!50!black] (qsub) -- (bcf)
+        node[midway, right, xshift=2pt] {subtlety enables coupling};
+  \draw[decorate, decoration={snake, amplitude=2pt, segment length=8pt},
+        thick, red!70!black, ->]
+        (-4,0.8) -- (-2,0.8) node[midway, above] {ordinary};
+  \draw[thick, red!70!black, ->]
+        (-4,0.2) -- (-2,0.2) node[midway, above] {balanced};
+  \node[align=left, anchor=west] at (-4,-0.6)
+       {\footnotesize $B$: cognitive balance\\[-2pt]\footnotesize $B\to1$: calm sea};
+\end{tikzpicture}
+
+%-----------------------------------------------------------------------------%
+% Figure 2: Transition probability heatmap
+%-----------------------------------------------------------------------------%
+\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=8cm,
+  xlabel={Balance $B$},
+  ylabel={Coupling $C$},
+  colorbar,
+  colorbar style={ylabel={$P_T(C,B)$}, ytick={0,0.2,0.4,0.6,0.8,1}},
+  colormap/viridis,
+  point meta min=0, point meta max=1,
+  view={0}{90},
+  samples=80,
+]
+\addplot3[surf, shader=interp, domain=0:1, domain y=0:1]
+  {1/(1+exp(-12*(x-0.87)*(y-0.6)))};
+\addplot[only marks, mark=*, mark size=2pt, color=red]
+  coordinates {(0.95,0.9) (0.98,0.75) (0.85,0.65) (0.72,0.55) (0.30,0.20)};
+\end{axis}
+\end{tikzpicture}
+
+%-----------------------------------------------------------------------------%
+% Figure 3: Benchmark bar chart
+%-----------------------------------------------------------------------------%
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=14pt,
+  width=10cm, height=6.5cm,
+  ylabel={$P_T(C,B)$},
+  ymin=0, ymax=1.05,
+  symbolic x coords={Moberly--Jourdain, Deep jhana, Lucid dream, Bus nap, Random},
+  xtick=data,
+  x tick label style={rotate=20, anchor=east, font=\footnotesize},
+  nodes near coords,
+  nodes near coords align={vertical},
+  fill=blue!50, draw=blue!50!black
+]
+\addplot coordinates {(Moberly--Jourdain,0.97) (Deep jhana,0.94)
+                      (Lucid dream,0.62) (Bus nap,0.11) (Random,0.001)};
+\end{axis}
+\end{tikzpicture}
+
+%-----------------------------------------------------------------------------%
+% Figure 4: Cloud-balance analogy
+%-----------------------------------------------------------------------------%
+\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=6cm,
+  xlabel={Hours before precipitation},
+  ylabel={Cloud-balance index $CB$},
+  xmin=-6.5, xmax=0.5,
+  ymin=0.45, ymax=0.85,
+  grid=major
+]
+\addplot[thick, blue, mark=*, mark size=2pt] coordinates {
+  (-6,0.52) (-5,0.55) (-4,0.58) (-3,0.62)
+  (-2,0.67) (-1,0.73) (0,0.78)
+};
+\addplot[dashed, red, thick] coordinates {(-6,0.50) (0,0.80)};
+\end{axis}
+\end{tikzpicture}
+
+\end{document}
